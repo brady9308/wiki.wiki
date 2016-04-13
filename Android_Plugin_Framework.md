@@ -39,6 +39,10 @@
 
 ## core 插件化核心实现
 
+- PluginApplication 插件application初始化
+- PluginLoader 插件加载
+- PluginLauncher 插件启动
+
 ### annotation 注解
 
 - ComponnentContainer 插件View通知
@@ -61,6 +65,7 @@
 ### multidex 支持MultiDex Apk
 
 ### proxy 反射代理
+
 - MethodDelegate 方法委托(加入beforeInvoke(), afterInvoke())
 	- beforeInvoke() `invoke前调用`
 	- afterInvoke() `invoke后调用`
@@ -73,6 +78,23 @@
 - AndroidAppIActivityManager 反射代理使用Activitymanager
 - AndroidAppINotificationManager 反射代理使用NotificationManager
 - AndroidAppIPackageManager 反射代理使用PackageManager
-- AndroidWebkitWebViewFactoryProvider
+- AndroidWebkitWebViewFactoryProvider 反射代理使用WebViewFactoryProvider
 - AndroidViewLayoutInflater 反射使用LayoutInflater
 - AndroidWidgetToast 反射使用Toast
+
+### viewfactory View工厂(代理LayoutInflater.Factory，用于插件View的创建)
+
+- PluginFactoryCompat 版本兼容判断(最低兼容到 Androi 3.0(11)，5.0(21)兼容处理)，LayoutInflater.Factory2代理调用PluginFactoryInterfact
+- PluginFactoryInterface 插件View工厂接口(等同Layoutnflater.Factory接口)
+- PluginViewFactory 插件View工厂实现(等同FactoryMerger)，实例化PluginFactoryInterfact并初始化PluginViewInflater等全局变量
+- PluginViewInflater 插件View解析(等同LayoutInflater)
+
+## util 工具类
+- FileUtil 文件
+- LogUtil Log
+- ManifestReader Manifest读取
+- NotificationHelp 通知栏
+- PackageVerifyer 包签名验证
+- ProcessUtile 进程
+- RefInvoker 反射调用
+- ResourceUtil 资源
