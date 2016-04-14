@@ -42,13 +42,35 @@
 - PluginApplication 插件application初始化
 - PluginLoader 插件加载
 - PluginLauncher 插件启动
+	- LifecycleCallbackBrige 代理Activity生命周期
+- PluginCreator 插件创建方法
+	- createPluginClassLoader()创建DexClassLoader
+	- createPluginResource()创建Resources资源文件
+	- createPluginContext() 创建Context上下文
+- PluginInjector 替换宿主插件注入
+	- injectInstrumentation() 注入替换宿主Instrumentation
+- PluginInstrumentionWrapper 插件Instrumention封装，Activity免注册主要实现
+- PluginBaseContextWrapper 插件BaseContext封装
+- PluginContextTheme 插件Context最终实现
+- PluginResourceWrapper 插件Resource封装
+- PluginIntentResolver
+- PluginAppTrace 插件Receiver免注册主要实现
+- PluginManifestParse 插件Manifest解析
+- PluginPublicXmlConst 公共Xml资源常量
+- PluginClassLoader 插件间依懒
+- HostClassLoader 支持Receiver、ContentProvider
+- PluginThemHelper 插件主题
+- PluginViewCreator 控件级插件
 
 ### annotation 注解
 
 - ComponnentContainer 插件View通知
 - FragmentContainer 插件Fragment通知
 
-### app TODO:
+### app
+- ActivityThread 反射代理ActivityThread
+	- wrapInstrumentation 替换宿主Instrumentation(增加隐藏Api调用)
+- AndroidAppApplication 反射Activity生命周期分发
 
 ### lacalservice 插件Service管理
 
@@ -98,3 +120,7 @@
 - ProcessUtile 进程
 - RefInvoker 反射调用
 - ResourceUtil 资源
+
+## 相关链接
+- [Gradle用户指南](http://wiki.jikexueyuan.com/project/GradleUserGuide-Wiki/build_script_basics/hello_world.html)
+- [自定义Gradle Task](http://www.cnblogs.com/CloudTeng/p/3421934.html?utm_source=tuicool&utm_medium=referral)
